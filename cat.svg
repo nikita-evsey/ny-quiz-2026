@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 170">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -62 345 232">
 <style>
 /* цикл 8 с: кот гонит клубок влево, клубок перелетает через него, кот гонит вправо */
 .ballX{animation:bx 8s linear infinite}.ballY{animation:by 8s linear infinite}.spin{animation:sp 8s linear infinite;transform-origin:0 0}
@@ -13,9 +13,22 @@
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 @keyframes leg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
 @keyframes tail{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+.play{animation:play 120s steps(1) infinite}@keyframes play{0%{opacity:1}73.333%{opacity:0}}
+.stand{animation:st 120s steps(1) infinite}@keyframes st{0%{opacity:0}73.333%{opacity:1}75.833%{opacity:0}96.333%{opacity:1}}
+.sad{opacity:0;animation:sad 120s steps(1) infinite}@keyframes sad{0%{opacity:0}75.833%{opacity:1}96.333%{opacity:0}}
+.think{opacity:0;animation:th 120s infinite}@keyframes th{0%,78.333%{opacity:0}79.167%,92.500%{opacity:1}93.333%,100%{opacity:0}}
+.joy{opacity:0;animation:joy 120s infinite}@keyframes joy{0%,96.500%{opacity:0;transform:translateY(6px)}97.000%{opacity:1;transform:translateY(0)}99.167%{opacity:1;transform:translateY(-8px)}99.833%,100%{opacity:0;transform:translateY(-12px)}}
+.yb{opacity:0;animation:ybv 120s steps(1) infinite}@keyframes ybv{0%{opacity:0}73.333%{opacity:1}99.992%{opacity:0}}
+.ybm{animation:ybm 120s linear infinite}@keyframes ybm{0.000%{transform:translate(222px,0px)}75.417%{transform:translate(222px,0px)}76.000%{transform:translate(262px,-70px)}76.833%{transform:translate(330px,-118px)}77.833%{transform:translate(430px,-140px)}93.750%{transform:translate(430px,-130px)}95.500%{transform:translate(232px,-128px)}95.833%{transform:translate(212px,-100px)}96.250%{transform:translate(200px,0px)}96.500%{transform:translate(202px,-24px)}96.750%{transform:translate(206px,0px)}96.917%{transform:translate(208px,-8px)}97.083%{transform:translate(210px,0px)}99.583%{transform:translate(222px,0px)}100.000%{transform:translate(222px,0px)}}
+.crow{opacity:0;animation:crv 120s steps(1) infinite}@keyframes crv{0%{opacity:0}73.333%{opacity:1}98.333%{opacity:0}}
+.crm{animation:crm 120s linear infinite}@keyframes crm{0.000%{transform:translate(-60px,-150px)}73.500%{transform:translate(-60px,-150px)}74.667%{transform:translate(130px,-104px)}75.417%{transform:translate(222px,-42px)}76.000%{transform:translate(262px,-112px)}76.833%{transform:translate(330px,-160px)}77.833%{transform:translate(430px,-182px)}93.750%{transform:translate(430px,-172px)}95.500%{transform:translate(232px,-170px)}97.833%{transform:translate(-70px,-178px)}100.000%{transform:translate(-70px,-178px)}}
+.crf{animation:crf 120s steps(1) infinite}@keyframes crf{0%{transform:scaleX(1)}83.333%{transform:scaleX(-1)}}
+.w1{animation:wing .34s ease-in-out infinite alternate}@keyframes wing{from{transform:scaleY(1)}to{transform:scaleY(-.75)}}
+.tear{animation:tear 2.6s ease-in infinite}@keyframes tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+.sigh{transform-origin:0 0;animation:sigh 3s ease-in-out infinite alternate}@keyframes sigh{from{transform:scaleY(1)}to{transform:scaleY(.965)}}
 @media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}
 </style>
-<g transform="translate(0 152)">
+<g transform="translate(0 152)"><g class="play">
  <g class="catX"><ellipse cx="0" cy="3" rx="52" ry="5" fill="#BFD6E6" opacity=".6"/><g class="flip"><g class="bob">
   <g class="tail"><path d="M38 -36 C62 -40 70 -62 60 -84" stroke="#E98A2E" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M62 -76 L60 -84" stroke="#FFF3E2" stroke-width="11" stroke-linecap="round"/></g>
   <rect class="b" x="-22" y="-26" width="10" height="28" rx="5" fill="#C96F1C"/><rect class="a" x="22" y="-26" width="10" height="28" rx="5" fill="#C96F1C"/>
@@ -30,4 +43,27 @@
  <g class="ballX"><ellipse cx="0" cy="3" rx="15" ry="3.5" fill="#BFD6E6" opacity=".6"/><g class="ballY"><g transform="translate(0 -15)"><g class="spin">
   <path d="M10 10 q12 9 22 2" stroke="#E0384B" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle r="15" fill="#E0384B"/><g stroke="#FF9AA6" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M-13 -5 Q0 -15 11 -9 M-14 2 Q0 -9 14 -3 M-12 8 Q2 -2 14 4"/><path d="M-5 13 Q-11 0 -3 -13 M3 14 Q-3 1 6 -12" stroke="#B82A3B"/></g>
  </g></g></g></g>
-</g></svg>
+</g><g class="stand"><g transform="translate(262 0)"><ellipse cx="0" cy="3" rx="52" ry="5" fill="#BFD6E6" opacity=".6"/>
+  <g class="tail"><path d="M38 -36 C62 -40 70 -62 60 -84" stroke="#E98A2E" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M62 -76 L60 -84" stroke="#FFF3E2" stroke-width="11" stroke-linecap="round"/></g>
+  <rect  x="-22" y="-26" width="10" height="28" rx="5" fill="#C96F1C"/><rect  x="22" y="-26" width="10" height="28" rx="5" fill="#C96F1C"/>
+  <rect x="-36" y="-54" width="80" height="36" rx="18" fill="#F29A3F"/><path d="M-2 -54 v13 M12 -54 v15 M26 -53 v12" stroke="#C96F1C" stroke-width="5" stroke-linecap="round"/><ellipse cx="0" cy="-22" rx="26" ry="5" fill="#FFF3E2"/>
+  <rect  x="-32" y="-26" width="10" height="28" rx="5" fill="#F29A3F"/><rect  x="32" y="-26" width="10" height="28" rx="5" fill="#F29A3F"/>
+  <path d="M-62 -78 L-60 -98 L-45 -86 Z M-22 -82 L-26 -101 L-40 -87 Z" fill="#F29A3F"/><path d="M-58 -84 L-57 -92 L-50 -86 Z M-29 -87 L-30 -94 L-37 -88 Z" fill="#F58BA0"/>
+  <ellipse cx="-42" cy="-66" rx="25" ry="22" fill="#F29A3F"/><path d="M-42 -88 v9 M-50 -86 l2 8 M-34 -86 l-2 8" stroke="#C96F1C" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="-48" cy="-57" rx="13" ry="9" fill="#FFF3E2"/><ellipse cx="-54" cy="-69" rx="4" ry="5.5" fill="#1D2B4F"/><ellipse cx="-35" cy="-69" rx="4" ry="5.5" fill="#1D2B4F"/><circle cx="-55" cy="-71" r="1.5" fill="#fff"/><circle cx="-36" cy="-71" r="1.5" fill="#fff"/>
+  <path d="M-51 -62 h6 l-3 4 Z" fill="#E0384B"/><path d="M-48 -58 q-3 5 -7 2 M-48 -58 q3 5 7 2" stroke="#1D2B4F" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M-60 -58 l-13 -3 M-60 -54 l-12 3 M-35 -57 l13 -2 M-35 -53 l12 3" stroke="#8A5A2B" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M-58 -46 Q-38 -34 -20 -50 L-18 -42 Q-38 -26 -60 -39 Z" fill="#1E9E6A"/><path d="M-24 -44 l8 18 l-10 2 l-5 -16 Z" fill="#177D54"/>
+ </g></g>
+<g class="sad"><g transform="translate(262 0)"><ellipse cx="0" cy="3" rx="40" ry="5" fill="#BFD6E6" opacity=".6"/><g class="sigh">
+ <path d="M26 -8 C58 0 62 -14 48 -20" stroke="#E98A2E" stroke-width="10" stroke-linecap="round" fill="none"/>
+ <path d="M-26 0 C-32 -36 -18 -58 2 -58 C24 -58 36 -34 32 0 Z" fill="#F29A3F"/><path d="M-12 0 C-14 -26 -8 -40 0 -40 C10 -40 14 -24 12 0 Z" fill="#FFF3E2"/><rect x="-19" y="-24" width="11" height="26" rx="5.5" fill="#F29A3F"/><rect x="5" y="-24" width="11" height="26" rx="5.5" fill="#F29A3F"/><path d="M27 -40 l-9 3 M31 -28 l-10 2" stroke="#C96F1C" stroke-width="4.5" stroke-linecap="round"/>
+ <path d="M-24 -84 L-42 -88 L-28 -70 Z M20 -84 L38 -88 L24 -70 Z" fill="#F29A3F"/><path d="M-27 -80 L-36 -84 L-28 -74 Z M23 -80 L32 -84 L24 -74 Z" fill="#F58BA0"/>
+ <ellipse cx="-2" cy="-72" rx="27" ry="23" fill="#F29A3F"/><path d="M-2 -95 v9 M-10 -93 l2 8 M6 -93 l-2 8" stroke="#C96F1C" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="-2" cy="-61" rx="13" ry="9" fill="#FFF3E2"/>
+ <ellipse cx="-12" cy="-73" rx="4.4" ry="5.5" fill="#1D2B4F"/><ellipse cx="8" cy="-73" rx="4.4" ry="5.5" fill="#1D2B4F"/><circle cx="-13" cy="-75" r="1.7" fill="#fff"/><circle cx="7" cy="-75" r="1.7" fill="#fff"/><path d="M-19 -81 l10 -4 M15 -81 l-10 -4" stroke="#8A4B12" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M-5 -66 h6 l-3 4 Z" fill="#E0384B"/><path d="M-8 -55 q6 -6 12 0" stroke="#1D2B4F" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-23 -50 Q-2 -38 20 -50 L21 -42 Q-2 -29 -24 -42 Z" fill="#1E9E6A"/>
+ <path class="tear" d="M-14 -66 q-5 7 0 9 q5 -2 0 -9" fill="#4FA3E0"/></g></g></g>
+<g class="think"><circle cx="222" cy="-92" r="3.5" fill="#fff" stroke="#B9CADA"/><circle cx="212" cy="-102" r="5.5" fill="#fff" stroke="#B9CADA"/><ellipse cx="176" cy="-128" rx="36" ry="27" fill="#fff" stroke="#B9CADA" stroke-width="1.5"/><g transform="translate(174 -128) scale(.85)" opacity=".75">
+  <path d="M10 10 q12 9 22 2" stroke="#E0384B" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle r="15" fill="#E0384B"/><g stroke="#FF9AA6" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M-13 -5 Q0 -15 11 -9 M-14 2 Q0 -9 14 -3 M-12 8 Q2 -2 14 4"/><path d="M-5 13 Q-11 0 -3 -13 M3 14 Q-3 1 6 -12" stroke="#B82A3B"/></g></g></g>
+<g class="joy"><path d="M232 -108 c-6 -9 -18 -2 -11 8 l11 10 l11 -10 c7 -10 -5 -17 -11 -8" fill="#E0384B"/><path d="M262 -122 c-4 -6 -12 -1 -7 5 l7 7 l7 -7 c5 -6 -3 -11 -7 -5" fill="#F58BA0"/></g>
+<g class="yb"><g class="ybm"><g transform="translate(0 -15)">
+  <path d="M10 10 q12 9 22 2" stroke="#E0384B" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle r="15" fill="#E0384B"/><g stroke="#FF9AA6" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M-13 -5 Q0 -15 11 -9 M-14 2 Q0 -9 14 -3 M-12 8 Q2 -2 14 4"/><path d="M-5 13 Q-11 0 -3 -13 M3 14 Q-3 1 6 -12" stroke="#B82A3B"/></g></g></g></g><g class="crow"><g class="crm"><g class="crf"><path d="M-26 2 L-46 -4 L-44 4 L-48 9 L-24 10 Z" fill="#232B45"/><ellipse cx="-4" cy="4" rx="26" ry="13" fill="#2F3957"/><circle cx="20" cy="-5" r="11.5" fill="#2F3957"/><path d="M29 -9 L46 -3 L29 2 Z" fill="#F2B33D"/><circle cx="23" cy="-8" r="3.4" fill="#fff"/><circle cx="24" cy="-8" r="1.8" fill="#1D2B4F"/><path d="M17 -13 l9 2" stroke="#151B2E" stroke-width="2.2" stroke-linecap="round"/><path d="M11 3 Q20 9 28 4 L27 9 Q19 14 10 9 Z" fill="#E0384B"/><path d="M0 14 l-1 11 M7 14 l1 11" stroke="#F2B33D" stroke-width="3" stroke-linecap="round"/><g transform="translate(-4 0)"><path class="w1" d="M12 0 C8 -22 -8 -38 -30 -42 C-26 -28 -24 -12 -16 2 Z" fill="#3C486C"/></g></g></g></g></g></svg>
