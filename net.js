@@ -35,5 +35,7 @@ const Net = (() => {
     };
   }
   const open = async (k, buf) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, k, buf.slice(12));
-  return { bus, key, dec, hex, open };
+  // когда команде открылся каждый вопрос: по расписанию или сразу после первой отправки предыдущего
+  const opens = (s, first, n) => Array.from({ length: n }, (_, i) => Math.min(s.t0 + s.lead + i * s.step, i && first[i - 1] ? first[i - 1] : Infinity, s.all || Infinity));
+  return { bus, key, dec, hex, open, opens };
 })();
