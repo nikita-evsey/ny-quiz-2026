@@ -44,8 +44,8 @@ async function openRound(cd){if(cd===code||opening===cd)return;opening=cd;try{
 let dirty=false;function edited(){dirty=true;save();render()}
 const cur=()=>S&&S.code===code,got=()=>cur()&&ver&&S.got&&S.got[T]&&S.got[T][dev]>=ver;
 function submit(a){if(!R||!bus)return;ver=Date.now();auto=a;dirty=false;tries=0;save();push();render()}
-function push(){if(!ver||!S||got()||!cur())return;bus.pub(tkey,{k:'a',game:S.game,code,dev,v:ver,auto,ans:ans.map(x=>(x||'').slice(0,110))},{sub:'a'+code+dev,ntfy:tries%3===0});tries++}
-setInterval(()=>{if(ver&&!got()&&tries<60)push()},7000);
+function push(){if(!ver||!S||got()||!cur())return;bus.pub(tkey,{k:'a',game:S.game,code,dev,v:ver,auto,ans:ans.map(x=>(x||'').slice(0,110))},{sub:'a'+code+dev});tries++}
+setInterval(()=>{if(ver&&!got()&&tries<200)push()},5000);
 function render(){const has=!!R&&(!S||S.code===code||!S.code);$('round').hidden=!(R&&(!S||cur()));$('lobby').hidden=!$('round').hidden;
  $('team').textContent=S&&S.names?S.names[T]:'Команда '+(T+1);
  if(S){$('lt').textContent=S.phase==='final'?'Игра окончена 🎉':'Ждём следующий раунд';$('lp').textContent=S.phase==='final'?'Спасибо! Итоги и награждение смотрите на экране ведущего.':'Страница сама покажет вопросы, когда ведущий откроет раунд. Обновлять её не нужно.'}
@@ -64,5 +64,5 @@ function onState(m){if(m.k!=='s'||(S&&m.seq<=S.seq))return;const was=S;S=m;
  if(was&&was.open&&!S.open&&was.code===S.code&&S.code===code&&(!ver||dirty)&&ans.some(x=>x))submit(true);
  if(S.code)openRound(S.code);render()}
 if(!tkey||!(T>=0)){$('lt').textContent='Нужна ссылка вашей команды';$('lp').textContent='Откройте страницу по ссылке, которую прислал ведущий. Скопируйте её целиком.';$('net').textContent=''}
-else{LS.nyqLink=h;render();Net.bus([room,tkey],(s,m)=>{if(s===room)onState(m)},st=>{const n=Object.values(st).filter(Boolean).length;$('net').textContent=n?'● На связи':'○ Нет связи, переподключаемся';$('net').style.color=n?'#157F54':'#D02D41'}).then(b=>{bus=b;const hi=()=>b.pub(tkey,{k:'h',dev},{sub:'h'+dev,retain:false,ntfy:false});setTimeout(hi,2500);setInterval(hi,30000)})}
+else{LS.nyqLink=h;render();Net.bus([room,tkey],(s,m)=>{if(s===room)onState(m)},st=>{const n=Object.values(st).filter(Boolean).length;$('net').textContent=n?'● На связи':'○ Нет связи, переподключаемся';$('net').style.color=n?'#157F54':'#D02D41'}).then(b=>{bus=b;const hi=()=>b.pub(tkey,{k:'h',dev},{sub:'h'+dev,retain:false});setTimeout(hi,2500);setInterval(hi,30000)})}
 </script></body></html>
