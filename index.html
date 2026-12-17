@@ -55,7 +55,7 @@ function render(){if(cur())M='';$('round').hidden=!vis();$('lobby').hidden=!$('r
  else if(got()){s.className='ok';s.textContent='✓ Ведущий получил ваши ответы'}
  else if(ver&&vis()){s.className='';s.textContent=tries>4?'Ведущий пока не подтвердил. Пробуем ещё, на всякий случай скопируйте ответы внизу страницы.':'Отправляем…'}
  else{s.className='';s.textContent=locked?'Приём ответов закрыт':''}}
-let ended=0;setInterval(()=>{const b=$('bar');if(!S||!cur()||!S.endsAt||!S.open){b.hidden=true;return}const l=Math.ceil((S.endsAt-Date.now())/1000);b.hidden=false;b.className='bar'+(l<=30?' low':'');b.textContent=l>0?Math.floor(l/60)+':'+String(l%60).padStart(2,'0'):'Время вышло';
+let ended=0;setInterval(()=>{const b=$('bar');if(cur()&&!S.open){b.hidden=false;b.className='bar low';b.style.fontSize='17px';b.textContent='Ведущий закрыл приём ответов';return}b.style.fontSize='';if(!S||!cur()||!S.endsAt){b.hidden=true;return}const l=Math.ceil((S.endsAt-Date.now())/1000);b.hidden=false;b.className='bar'+(l<=30?' low':'');b.textContent=l>0?Math.floor(l/60)+':'+String(l%60).padStart(2,'0'):'Время вышло';
  if(l<=0&&ended!==S.endsAt){ended=S.endsAt;if((!ver||dirty)&&ans.some(x=>x))submit(true)}},500);
 $('send').onclick=()=>{if(!ans.some(x=>x&&x.trim())){$('st').className='bad';$('st').textContent='Впишите хотя бы один ответ';return}submit(false)};
 $('go').onclick=()=>{const v=$('code').value.trim().toUpperCase().replace(/[АВСЕНКМРТХУ]/g,c=>'ABCEHKMPTXY'['АВСЕНКМРТХУ'.indexOf(c)]).replace(/[^A-Z0-9]/g,'').replace(/^(.{4})(.{4})$/,'$1-$2');if(v){manual=true;openRound(v)}};
