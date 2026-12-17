@@ -20,9 +20,9 @@ button:focus-visible{outline:3px solid #2B7FC0;outline-offset:2px}.send{backgrou
 </main><script src="mqtt.min.js"></script><script src="net.js"></script><script>
 const $=id=>document.getElementById(id),LS=localStorage;
 let h=location.hash.slice(1)||LS.nyqLink||'';const [ts,room,tkey]=h.split('.'),T=+ts;
-let S=null,R=null,code='',ans=[],ver=0,bus=null,tries=0,auto=false,opening='',manual=false;const dev=LS.nyqDev=LS.nyqDev||Math.random().toString(36).slice(2,8);
+let S=null,R=null,code='',ans=[],ver=0,bus=null,tries=0,auto=false,opening='',manual=false,M='';const dev=(LS.nyqDev=LS.nyqDev||Math.random().toString(36).slice(2,8))+T;
 document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});document.addEventListener('copy',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
-const dk=()=>'nyq:'+(S?S.game:'m')+':'+code;
+const dk=()=>'nyq:'+(S?S.game:'m')+':'+T+':'+code;
 const save=()=>LS.setItem(dk(),JSON.stringify({ans,ver,auto}));
 // вопросы рисуем на canvas: текста на странице нет, выделить и скопировать нечего
 function draw(cv,n,q,img){const w=cv.parentNode.clientWidth-32;if(w<50)return;const d=devicePixelRatio||1,c=cv.getContext('2d'),fs=q.big?44:20,lh=fs*1.4,font=`${q.big?400:600} ${fs}px "Avenir Next","Segoe UI",system-ui,sans-serif`;
@@ -31,34 +31,34 @@ function draw(cv,n,q,img){const w=cv.parentNode.clientWidth-32;if(w<50)return;co
  cv.width=w*d;cv.height=H*d;cv.style.height=H+'px';c.scale(d,d);c.fillStyle='#D02D41';c.beginPath();c.arc(18,20,17,0,7);c.fill();c.fillStyle='#fff';c.font='700 18px system-ui';c.textAlign='center';c.fillText(n,18,26.5);
  c.textAlign='left';c.fillStyle='#1D2B4F';c.font=font;lines.forEach((t,i)=>c.fillText(t,x0,fs*1.15+i*lh));if(img)c.drawImage(img,0,H-ih,iw,ih)}
 const cvs=[];addEventListener('resize',()=>cvs.forEach(f=>f()));
-async function openRound(cd){if(cd===code||opening===cd)return;opening=cd;try{
+async function openRound(cd){if(cd===code||opening===cd){if(manual){M=cd;manual=false;render()}return}opening=cd;const byHand=manual;try{
  const f=(await Net.hex('file'+cd)).slice(0,16);let r;for(let i=0;i<5;i++){try{r=await fetch('r/'+f+'.json',{cache:'no-cache'});if(r.ok)break}catch(e){}await new Promise(z=>setTimeout(z,1500))}
- if(!r||!r.ok)throw 0;const body=await r.json();const data=await Net.dec(await Net.key(cd),body.d);code=cd;R=data;
+ if(!r||!r.ok)throw 0;const body=await r.json();const data=await Net.dec(await Net.key(cd),body.d);code=cd;R=data;if(byHand)M=cd;
  const s=JSON.parse(LS.getItem(dk())||'{}');ans=s.ans||R.questions.map(()=>'');ver=s.ver||0;auto=!!s.auto;tries=0;
  $('rt').textContent=R.title;$('rr').textContent=R.rules;$('qs').innerHTML='';cvs.length=0;
  R.questions.forEach((q,i)=>{const b=document.createElement('div');b.className='card';const cv=document.createElement('canvas');b.append(cv);$('qs').append(b);
   let im=null;if(q.img){im=new Image;im.onload=()=>draw(cv,i+1,q,im);im.src=q.img}const f=()=>draw(cv,i+1,q,im&&im.complete?im:null);cvs.push(f);requestAnimationFrame(f);
   if(R.type==='tf'){const t=document.createElement('div');t.className='tf';['Правда','Ложь'].forEach(v=>{const x=document.createElement('button');x.textContent=v;x.className=ans[i]===v?'on':'';x.onclick=()=>{ans[i]=v;edited();[...t.children].forEach(y=>y.className=y===x?'on':'')};t.append(x)});b.append(t)}
   else{const x=document.createElement('input');x.maxLength=110;x.placeholder='Ваш ответ';x.setAttribute('aria-label','Ответ на вопрос '+(i+1));x.autocomplete='off';x.value=ans[i]||'';x.oninput=()=>{ans[i]=x.value;edited()};b.append(x)}});
- scrollTo(0,0);render()}catch(e){if(manual)alert('Не получилось открыть раунд. Проверьте код и интернет.');setTimeout(()=>{if(S&&S.code===cd)openRound(cd)},4000)}finally{opening='';manual=false}}
+ scrollTo(0,0);render()}catch(e){if(byHand)alert('Не получилось открыть раунд. Проверьте код и интернет.');setTimeout(()=>{if(S&&S.code===cd)openRound(cd)},4000)}finally{opening='';manual=false}}
 let dirty=false;function edited(){dirty=true;save();render()}
-const cur=()=>S&&S.code===code,got=()=>cur()&&ver&&S.got&&S.got[T]&&S.got[T][dev]>=ver;
+const cur=()=>S&&S.code===code,vis=()=>!!R&&(!S||cur()||(M===code&&!S.code)),got=()=>cur()&&ver&&S.got&&S.got[T]&&S.got[T][dev]>=ver;
 function submit(a){if(!R||!bus)return;ver=Date.now();auto=a;dirty=false;tries=0;save();push();render()}
-function push(){if(!ver||!S||got()||!cur())return;bus.pub(tkey,{k:'a',game:S.game,code,dev,v:ver,auto,ans:ans.map(x=>(x||'').slice(0,110))},{sub:'a'+code+dev});tries++}
+function push(){if(!ver||!S||got()||!vis())return;bus.pub(tkey,{k:'a',game:S.game,code,dev,v:ver,auto,ans:ans.map(x=>(x||'').slice(0,110))},{sub:'a'+code+dev});tries++}
 setInterval(()=>{if(ver&&!got()&&tries<200)push()},5000);
-function render(){const has=!!R&&(!S||S.code===code||!S.code);$('round').hidden=!(R&&(!S||cur()));$('lobby').hidden=!$('round').hidden;
+function render(){if(cur())M='';$('round').hidden=!vis();$('lobby').hidden=!$('round').hidden;
  $('team').textContent=S&&S.names?S.names[T]:'Команда '+(T+1);
- if(S){$('lt').textContent=S.phase==='final'?'Игра окончена 🎉':'Ждём следующий раунд';$('lp').textContent=S.phase==='final'?'Спасибо! Итоги и награждение смотрите на экране ведущего.':'Страница сама покажет вопросы, когда ведущий откроет раунд. Обновлять её не нужно.'}
+ if(S){$('lt').textContent=S.phase==='final'?'Игра окончена 🎉':'Ведущий ещё не открыл раунд';$('lp').textContent=S.phase==='final'?'Спасибо! Итоги и награждение смотрите на экране ведущего.':'Страница сама покажет вопросы, когда ведущий откроет раунд. Обновлять её не нужно.'}
  const locked=cur()&&!S.open;document.querySelectorAll('#qs input,#qs button').forEach(e=>e.disabled=locked);$('send').disabled=locked||!R;
  $('send').textContent=ver?'Отправить исправленные ответы':'Отправить ответы';const s=$('st');
  if(dirty&&!locked){s.className='bad';s.textContent=ver?'Есть изменения, которые ещё не отправлены':''}
  else if(got()){s.className='ok';s.textContent='✓ Ведущий получил ваши ответы'}
- else if(ver&&cur()){s.className='';s.textContent=tries>4?'Ведущий пока не подтвердил. Пробуем ещё, на всякий случай скопируйте ответы внизу страницы.':'Отправляем…'}
+ else if(ver&&vis()){s.className='';s.textContent=tries>4?'Ведущий пока не подтвердил. Пробуем ещё, на всякий случай скопируйте ответы внизу страницы.':'Отправляем…'}
  else{s.className='';s.textContent=locked?'Приём ответов закрыт':''}}
 let ended=0;setInterval(()=>{const b=$('bar');if(!S||!cur()||!S.endsAt||!S.open){b.hidden=true;return}const l=Math.ceil((S.endsAt-Date.now())/1000);b.hidden=false;b.className='bar'+(l<=30?' low':'');b.textContent=l>0?Math.floor(l/60)+':'+String(l%60).padStart(2,'0'):'Время вышло';
  if(l<=0&&ended!==S.endsAt){ended=S.endsAt;if((!ver||dirty)&&ans.some(x=>x))submit(true)}},500);
 $('send').onclick=()=>{if(!ans.some(x=>x&&x.trim())){$('st').className='bad';$('st').textContent='Впишите хотя бы один ответ';return}submit(false)};
-$('go').onclick=()=>{const v=$('code').value.trim().toUpperCase();if(v){manual=true;openRound(v)}};
+$('go').onclick=()=>{const v=$('code').value.trim().toUpperCase().replace(/[АВСЕНКМРТХУ]/g,c=>'ABCEHKMPTXY'['АВСЕНКМРТХУ'.indexOf(c)]).replace(/[^A-Z0-9]/g,'').replace(/^(.{4})(.{4})$/,'$1-$2');if(v){manual=true;openRound(v)}};
 $('copy').onclick=async()=>{const t=$('team').textContent+' · '+(R?R.title:'')+'\n'+ans.map((a,i)=>(i+1)+'. '+(a||'—')).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопировано ✓'}catch(e){prompt('Скопируйте текст:',t)}};
 function onState(m){if(m.k!=='s'||(S&&m.seq<=S.seq))return;const was=S;S=m;
  if(was&&was.open&&!S.open&&was.code===S.code&&S.code===code&&(!ver||dirty)&&ans.some(x=>x))submit(true);
