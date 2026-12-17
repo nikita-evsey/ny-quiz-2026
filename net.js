@@ -13,9 +13,9 @@ const Net = (() => {
     const ch = []; for (const s of secrets) ch.push({ s, k: await key(s), t: 'nyq' + (await hex('topic:' + s)).slice(0, 28) });
     const by = Object.fromEntries(ch.map(c => [c.t, c])), seen = new Set(), st = {}, me = Math.random().toString(36).slice(2, 10), echo = {};
     const status = (n, v) => { if (st[n] !== v) { st[n] = v; onStatus({ ...st }); } };
-    async function got(topic, payload) {
+    async function got(topic, payload, live) {
       const c = by[topic]; if (!c || !payload || seen.has(payload)) return; seen.add(payload);
-      try { onMsg(c.s, await dec(c.k, payload), Date.now()); } catch (e) { console.warn('skip', e); }
+      try { onMsg(c.s, await dec(c.k, payload), Date.now(), live); } catch (e) { console.warn('skip', e); }
     }
     const cs = Object.entries(BROKERS).map(([n, u]) => {
       status(n, false);
@@ -24,7 +24,7 @@ const Net = (() => {
       const ping = () => { if (c.connected) c.publish(pt, 'p'); if (Date.now() - (echo[n] || 0) > 35000) status(n, false); };
       c.on('connect', () => c.subscribe([...ch.map(x => x.t + '/m/#'), pt], { qos: 1 }, e => { if (!e) ping(); }));
       c.on('close', () => status(n, false)); c.on('error', () => {}); setInterval(ping, 12000);
-      c.on('message', (t, m) => { if (t === pt) { echo[n] = Date.now(); status(n, true); } else got(t.split('/')[0], m.toString()); }); return c;
+      c.on('message', (t, m, pk) => { if (t === pt) { echo[n] = Date.now(); status(n, true); } else got(t.split('/')[0], m.toString(), !pk.retain); }); return c;
     });
     return {
       // sub — имя ячейки: последнее сообщение в ней хранится на сервере для тех, кто подключится позже
@@ -34,5 +34,6 @@ const Net = (() => {
       }
     };
   }
-  return { bus, key, dec, hex };
+  const open = async (k, buf) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, k, buf.slice(12));
+  return { bus, key, dec, hex, open };
 })();
