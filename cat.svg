@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 170">
+<style>
+/* цикл 8 с: кот гонит клубок влево, клубок перелетает через него, кот гонит вправо */
+.ballX{animation:bx 8s linear infinite}.ballY{animation:by 8s linear infinite}.spin{animation:sp 8s linear infinite;transform-origin:0 0}
+.catX{animation:cx 8s ease-in-out infinite}.flip{animation:fl 8s steps(1) infinite}.bob{animation:bob .4s ease-in-out infinite alternate}
+.a,.b{transform-box:fill-box;transform-origin:50% 8%;animation:leg .4s ease-in-out infinite alternate}.b{animation-direction:alternate-reverse}
+.tail{transform-origin:40px -34px;animation:tail .8s ease-in-out infinite alternate}
+@keyframes bx{0%{transform:translateX(222px)}40%{transform:translateX(24px)}54%{transform:translateX(160px)}90%{transform:translateX(296px)}100%{transform:translateX(222px)}}
+@keyframes by{0%,38%{transform:translateY(0)}41%{transform:translateY(-70px)}45%{transform:translateY(-116px)}50%{transform:translateY(-92px)}54%,57%{transform:translateY(0)}55.5%{transform:translateY(-14px)}88%{transform:translateY(0)}91%{transform:translateY(-78px)}94.5%{transform:translateY(-116px)}98%{transform:translateY(-66px)}100%{transform:translateY(0)}}
+@keyframes sp{0%{transform:rotate(0)}40%{transform:rotate(-720deg)}90%{transform:rotate(360deg)}100%{transform:rotate(0)}}
+@keyframes cx{0%{transform:translateX(262px)}6%{transform:translateX(258px)}41%,50%{transform:translateX(98px)}56%{transform:translateX(100px)}90%,100%{transform:translateX(222px)}}
+@keyframes fl{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}97%{transform:scaleX(1)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@keyframes leg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+@keyframes tail{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}
+</style>
+<g transform="translate(0 152)">
+ <g class="catX"><ellipse cx="0" cy="3" rx="52" ry="5" fill="#BFD6E6" opacity=".6"/><g class="flip"><g class="bob">
+  <g class="tail"><path d="M38 -36 C62 -40 70 -62 60 -84" stroke="#E98A2E" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M62 -76 L60 -84" stroke="#FFF3E2" stroke-width="11" stroke-linecap="round"/></g>
+  <rect class="b" x="-22" y="-26" width="10" height="28" rx="5" fill="#C96F1C"/><rect class="a" x="22" y="-26" width="10" height="28" rx="5" fill="#C96F1C"/>
+  <rect x="-36" y="-54" width="80" height="36" rx="18" fill="#F29A3F"/><path d="M-2 -54 v13 M12 -54 v15 M26 -53 v12" stroke="#C96F1C" stroke-width="5" stroke-linecap="round"/><ellipse cx="0" cy="-22" rx="26" ry="5" fill="#FFF3E2"/>
+  <rect class="a" x="-32" y="-26" width="10" height="28" rx="5" fill="#F29A3F"/><rect class="b" x="32" y="-26" width="10" height="28" rx="5" fill="#F29A3F"/>
+  <path d="M-62 -78 L-60 -98 L-45 -86 Z M-22 -82 L-26 -101 L-40 -87 Z" fill="#F29A3F"/><path d="M-58 -84 L-57 -92 L-50 -86 Z M-29 -87 L-30 -94 L-37 -88 Z" fill="#F58BA0"/>
+  <ellipse cx="-42" cy="-66" rx="25" ry="22" fill="#F29A3F"/><path d="M-42 -88 v9 M-50 -86 l2 8 M-34 -86 l-2 8" stroke="#C96F1C" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="-48" cy="-57" rx="13" ry="9" fill="#FFF3E2"/><ellipse cx="-54" cy="-69" rx="4" ry="5.5" fill="#1D2B4F"/><ellipse cx="-35" cy="-69" rx="4" ry="5.5" fill="#1D2B4F"/><circle cx="-55" cy="-71" r="1.5" fill="#fff"/><circle cx="-36" cy="-71" r="1.5" fill="#fff"/>
+  <path d="M-51 -62 h6 l-3 4 Z" fill="#E0384B"/><path d="M-48 -58 q-3 5 -7 2 M-48 -58 q3 5 7 2" stroke="#1D2B4F" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M-60 -58 l-13 -3 M-60 -54 l-12 3 M-35 -57 l13 -2 M-35 -53 l12 3" stroke="#8A5A2B" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M-58 -46 Q-38 -34 -20 -50 L-18 -42 Q-38 -26 -60 -39 Z" fill="#1E9E6A"/><path d="M-24 -44 l8 18 l-10 2 l-5 -16 Z" fill="#177D54"/>
+ </g></g></g>
+ <g class="ballX"><ellipse cx="0" cy="3" rx="15" ry="3.5" fill="#BFD6E6" opacity=".6"/><g class="ballY"><g transform="translate(0 -15)"><g class="spin">
+  <path d="M10 10 q12 9 22 2" stroke="#E0384B" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle r="15" fill="#E0384B"/><g stroke="#FF9AA6" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M-13 -5 Q0 -15 11 -9 M-14 2 Q0 -9 14 -3 M-12 8 Q2 -2 14 4"/><path d="M-5 13 Q-11 0 -3 -13 M3 14 Q-3 1 6 -12" stroke="#B82A3B"/></g>
+ </g></g></g></g>
+</g></svg>
