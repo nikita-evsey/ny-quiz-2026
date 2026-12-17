@@ -19,9 +19,11 @@ const Net = (() => {
     }
     const cs = Object.entries(BROKERS).map(([n, u]) => {
       status(n, false);
-      const c = mqtt.connect(u, { connectTimeout: 8000, reconnectPeriod: 3000, keepalive: 30 }), pt = ch[0].t + '/ping/' + me;
+      const c = mqtt.connect(u, { connectTimeout: 8000, reconnectPeriod: 3000, keepalive: 100 }), pt = ch[0].t + '/ping/' + me;
       // канал считается рабочим, только если наше собственное сообщение вернулось обратно
       const ping = () => { if (c.connected) c.publish(pt, 'p'); if (Date.now() - (echo[n] || 0) > 35000) status(n, false); };
+      const wake = () => { if (document.hidden) return; if (!c.connected) { c.reconnect(); return; } const t = Date.now(); ping(); setTimeout(() => { if (!document.hidden && (echo[n] || 0) < t) c.reconnect(); }, 5000); };
+      document.addEventListener('visibilitychange', wake); addEventListener('online', wake); setInterval(() => { if (c.connected && !document.hidden && Date.now() - (echo[n] || 0) > 40000) wake(); }, 15000);
       c.on('connect', () => c.subscribe([...ch.map(x => x.t + '/m/#'), pt], { qos: 1 }, e => { if (!e) ping(); }));
       c.on('close', () => status(n, false)); c.on('error', () => {}); setInterval(ping, 12000);
       c.on('message', (t, m, pk) => { if (t === pt) { echo[n] = Date.now(); status(n, true); } else got(t.split('/')[0], m.toString(), !pk.retain); }); return c;
